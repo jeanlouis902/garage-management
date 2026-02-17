@@ -2,63 +2,64 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Reparation;
 use Illuminate\Http\Request;
 
 class ReparationController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        return view('technicienVehicule.reparation');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function store(Request $request) 
     {
-        //
+        $inputs = $request->all();
+
+        Reparation::create([
+            'technicien_id' => $inputs['technicien_id'],
+            'vehicule_id' => $inputs['vehicule_id'],
+            'description' => $inputs['description'],
+            'date_debut' => $inputs['date_debut'],
+            'date_fin' => $inputs['date_fin'] ?? null,
+        ]);
+
+        return redirect()->route('replist')->with('success', 'Reparation created successfully.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function index() 
     {
-        //
+        $reparations = Reparation::all();
+
+        return view('listes.replist', compact('reparations'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function show(Reparation $reparation) 
     {
-        //
+        return view('details.repdetail', compact('reparation'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function edit(Reparation $reparation)
     {
-        //
+        return view('edition.repedit', compact('reparation'));
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function update(Request $request, Reparation $reparation)
     {
-        //
+        $inputs = $request->all();
+        $reparation->update([
+            'technicien_id' => $inputs['technicien_id'],
+            'vehicule_id' => $inputs['vehicule_id'],
+            'description' => $inputs['description'],
+            'date_debut' => $inputs['date_debut'],
+            'date_fin' => $inputs['date_fin'] ?? null,
+        ]);
+        return redirect()->route('replist')->with('success', 'Reparation updated successfully.');
+    }
+
+    public function destroy(Reparation $reparation)
+    {
+        $reparation->delete();
+        return redirect()->route('replist')->with('success', 'Reparation deleted successfully.');
     }
 }

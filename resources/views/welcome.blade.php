@@ -1,5 +1,7 @@
-@extends('layout')
-@section('layout')
-    <h1>Bienvenue au Garage LUC</h1>
-    <p>Gérez vos véhicules et réparations facilement.</p>
+@extends('templates.layout')
+
+@section('content')
+
+<h1>Bienvenue sur Repair </h1>
+
 @endsection
