@@ -3,28 +3,32 @@
 namespace App\Http\Controllers;
 
 use App\Models\Reparation;
+use App\Models\Technicien;
+use App\Models\Vehicule;
 use Illuminate\Http\Request;
 
 class ReparationController extends Controller
 {
     public function create()
     {
-        return view('technicienVehicule.reparation');
+        $techniciens = Technicien::all();
+        $vehicules = Vehicule::all();
+        return view('technicienVehicule.reparation', compact('techniciens', 'vehicules'));
     }
 
     public function store(Request $request) 
     {
-        $inputs = $request->all();
-
-        Reparation::create([
-            'technicien_id' => $inputs['technicien_id'],
-            'vehicule_id' => $inputs['vehicule_id'],
-            'description' => $inputs['description'],
-            'date_debut' => $inputs['date_debut'],
-            'date_fin' => $inputs['date_fin'] ?? null,
+        $validated = $request->validate([
+            'technicien_id' => 'required|exists:techniciens,id',
+            'vehicule_id' => 'required|exists:vehicules,id',
+            'objet_reparation' => 'required|string',
+            'date' => 'required|date',
+            'duree_main_oeuvre' => 'nullable|integer',
         ]);
 
-        return redirect()->route('replist')->with('success', 'Reparation created successfully.');
+        Reparation::create($validated);
+
+        return redirect()->route('reparations.index')->with('success', 'Réparation créée avec succès.');
     }
 
     public function index() 
@@ -41,25 +45,28 @@ class ReparationController extends Controller
 
     public function edit(Reparation $reparation)
     {
-        return view('edition.repedit', compact('reparation'));
+        $techniciens = Technicien::all();
+        $vehicules = Vehicule::all();
+        return view('edition.repedit', compact('reparation', 'techniciens', 'vehicules'));
     }
 
     public function update(Request $request, Reparation $reparation)
     {
-        $inputs = $request->all();
-        $reparation->update([
-            'technicien_id' => $inputs['technicien_id'],
-            'vehicule_id' => $inputs['vehicule_id'],
-            'description' => $inputs['description'],
-            'date_debut' => $inputs['date_debut'],
-            'date_fin' => $inputs['date_fin'] ?? null,
+        $validated = $request->validate([
+            'technicien_id' => 'required|exists:techniciens,id',
+            'vehicule_id' => 'required|exists:vehicules,id',
+            'objet_reparation' => 'required|string',
+            'date' => 'required|date',
+            'duree_main_oeuvre' => 'nullable|integer',
         ]);
-        return redirect()->route('replist')->with('success', 'Reparation updated successfully.');
+
+        $reparation->update($validated);
+        return redirect()->route('reparations.index')->with('success', 'Réparation mise à jour avec succès.');
     }
 
     public function destroy(Reparation $reparation)
     {
         $reparation->delete();
-        return redirect()->route('replist')->with('success', 'Reparation deleted successfully.');
+        return redirect()->route('reparations.index')->with('success', 'Reparation deleted successfully.');
     }
 }

@@ -1,10 +1,10 @@
 <!-- Sidebar -->
-        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+        <ul class="navbar-nav sidebar sidebar-dark accordion" id="accordionSidebar">
 
             <!-- Sidebar - Brand -->
-            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
-                <div class="sidebar-brand-icon rotate-n-15">
-                    <i class="fas fa-laugh-wink"></i>
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('home') }}">
+                <div class="sidebar-brand-icon">
+                    <i class="fas fa-tools"></i>
                 </div>
                 <div class="sidebar-brand-text mx-3">REPAIR <sup>2</sup></div>
             </a>
@@ -31,14 +31,14 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo"
                     aria-expanded="true" aria-controls="collapseTwo">
-                    <img src="{{ asset('assets/img/repair-guy-outline-svgrepo-com.svg') }}" alt="" width="20px" height="20px">
+                    <i class="fas fa-fw fa-tools"></i>
                     <span>Techniciens</span>
                 </a>
                 <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
                         <h6 class="collapse-header">Custom Techniciens:</h6>
-                        <a class="collapse-item" href="{{ route('technicien') }}">Ajouter un Technicien</a>
-                        <a class="collapse-item" href="{{ route('techlist') }}">Liste des Techniciens</a>
+                        <a class="collapse-item" href="{{ route('techniciens.create') }}">Ajouter un Technicien</a>
+                        <a class="collapse-item" href="{{ route('techniciens.index') }}">Liste des Techniciens</a>
                     </div>
                 </div>
             </li>
@@ -46,13 +46,13 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseOne"
                     aria-expanded="true" aria-controls="collapseOne">
-                    <img src="{{ asset('assets/img/car-svgrepo-com.svg') }}" alt="" width="20px" height="20px">
+                    <i class="fas fa-fw fa-car"></i>
                     <span>Vehicules</span>
                 </a>
                 <div id="collapseOne" class="collapse" aria-labelledby="headingOne" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="{{ route('vehicule') }}">Ajouter un Vehicule</a>
-                        <a class="collapse-item" href="{{ route('vehlist') }}">Liste des Vehicules</a>
+                        <a class="collapse-item" href="{{ route('vehicules.create') }}">Ajouter un Vehicule</a>
+                        <a class="collapse-item" href="{{ route('vehicules.index') }}">Liste des Vehicules</a>
                     </div>
                 </div>
             </li>
@@ -65,7 +65,13 @@
                     <i class="fas fa-fw fa-wrench"></i>
                     <span>Reparation</span>
                 </a>
-               
+                <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Custom Reparation:</h6>
+                        <a class="collapse-item" href="{{ route('reparations.create') }}">Ajouter une Réparation</a>
+                        <a class="collapse-item" href="{{ route('reparations.index') }}">Liste des Réparations</a>
+                    </div>
+                </div>
             </li>
 
             <!-- Divider -->

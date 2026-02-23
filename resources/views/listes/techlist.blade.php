@@ -14,9 +14,9 @@
     <td>{{ $tech->nom  }}</td>
     <td>{{ $tech->prenom  }}</td>
     <td>
-        <button type="button"><a href="{{ route('techdetail', ['technicien' =>$tech]) }}"><img src="{{ asset('assets/img/show-svgrepo-com.svg') }}" alt="" width="20px" height="20px">show</a>
+        <button type="button"><a href="{{ route('techniciens.show', ['technicien' =>$tech]) }}"><img src="{{ asset('assets/img/show-svgrepo-com.svg') }}" alt="" width="20px" height="20px">show</a>
 </button>
-        <a href="{{ route('techedit', ['technicien' =>$tech]) }}">edit</a>
+        <a href="{{ route('techniciens.edit', ['technicien' =>$tech]) }}">edit</a>
 
         {{-- <form action="{{ route('tasks.destroy', $tech) }}" method="post" style="display: inline">
             @csrf

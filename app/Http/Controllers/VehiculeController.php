@@ -15,21 +15,28 @@ class VehiculeController extends Controller
 
      public function store(Request $request) 
     {
-        $inputs = $request->all();
+        $validated = $request->validate([
+            'immatriculation' => 'required|string|max:255|unique:vehicules,immatriculation',
+            'marque' => 'required|string|max:255',
+            'modele' => 'required|string|max:255',
+            'couleur' => 'nullable|string|max:100',
+            'annee' => 'nullable|integer',
+            'kilometrage' => 'nullable|integer',
+            'carrosserie' => 'nullable|string|max:100',
+            'energie' => 'nullable|string|max:100',
+            'boite' => 'nullable|string|max:100',
+        ]);
 
-        Vehicule::create([
-            'immatriculation' => $inputs['immatriculation'],
-            'marque' => $inputs['marque'],
-            'modele' => $inputs['modele'],
-            'couleur' => $inputs['couleur'],
-            'annee' => $inputs['annee'],
-            'kilometrage' => $inputs['kilometrage'],
-            'carrosserie' => $inputs['carrosserie'],
-            'energie' => $inputs['energie'],
-            'boite' => $inputs['boite'],
-            ]);
-
-      return view('technicienVehicule.vehicule');
+        try {
+            Vehicule::create($validated);
+            return redirect()->route('vehicules.index')->with('success', 'Véhicule ajouté avec succès');
+        } catch (\Illuminate\Database\QueryException $e) {
+            // Gestion d'une violation d'unicité résiduelle (par ex. condition de concurrence)
+            if ($e->getCode() === '23000') {
+                return back()->withErrors(['immatriculation' => 'Cette immatriculation existe déjà.'])->withInput();
+            }
+            throw $e;
+        }
     }
 
      public function index() 
@@ -43,5 +50,38 @@ class VehiculeController extends Controller
         return view('details.vehdetail', compact('vehicule'));
 
 
+    }
+
+    // Formulaire d'édition
+    public function edit(Vehicule $vehicule)
+    {
+        return view('edition.vehedit', compact('vehicule'));
+    }
+
+    // Mettre à jour un véhicule
+    public function update(Request $request, Vehicule $vehicule)
+    {
+        $validated = $request->validate([
+            'immatriculation' => "required|string|max:255|unique:vehicules,immatriculation,{$vehicule->id}",
+            'marque' => 'required|string|max:255',
+            'modele' => 'required|string|max:255',
+            'couleur' => 'nullable|string|max:100',
+            'annee' => 'nullable|integer',
+            'kilometrage' => 'nullable|integer',
+            'carrosserie' => 'nullable|string|max:100',
+            'energie' => 'nullable|string|max:100',
+            'boite' => 'nullable|string|max:100',
+        ]);
+
+        $vehicule->update($validated);
+
+        return redirect()->route('vehicules.index')->with('success', 'Véhicule mis à jour avec succès');
+    }
+
+    // Supprimer un véhicule
+    public function destroy(Vehicule $vehicule)
+    {
+        $vehicule->delete();
+        return redirect()->route('vehicules.index')->with('success', 'Véhicule supprimé');
     }
 }

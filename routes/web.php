@@ -2,35 +2,30 @@
 
 use App\Http\Controllers\TechnicienController;
 use App\Http\Controllers\VehiculeController;
+use App\Http\Controllers\ReparationController;
+use App\Http\Controllers\SearchController;
+use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
+// Routes d'authentification
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login']);
+Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-Route::get('/technicienVehicule/technicien', function () {
-    return view('technicienVehicule.technicien');
-})->name('technicien');
+// Route de recherche
+Route::get('/search', [SearchController::class, 'index'])->name('search');
 
-Route::post('/technicienVehicule/technicien', [TechnicienController::class, 'store']);
+// Routes Resource pour les techniciens
+Route::resource('techniciens', TechnicienController::class);
 
-Route::get('/listes/techlist', [TechnicienController::class, 'index'])->name('techlist');
+// Routes Resource pour les véhicules
+Route::resource('vehicules', VehiculeController::class);
 
-Route::get('/details/techdetail/{technicien}', [TechnicienController::class, 'show'])->name('techdetail');
-
-Route::get('/technicienVehicule/vehicule', function () {
-    return view('technicienVehicule.vehicule');
-})->name('vehicule');
-
-Route::post('/technicienVehicule/vehicule', [VehiculeController::class, 'store']);
-
-Route::get('/listes/vehlist', [VehiculeController::class, 'index'])->name('vehlist');
-
-Route::get('/details/vehdetail/{vehicule}', [VehiculeController::class, 'show'])->name('vehdetail');
-
-Route::resource('technicien', TechnicienController::class);
-
-Route::get('/edition/techedit/{technicien}', [TechnicienController::class, 'edit'])->name('techedit');
-
-Route::get('/edition/techedit', [TechnicienController::class, 'update'])->name('technicien.update');
+// Routes Resource pour les réparations
+Route::resource('reparations', ReparationController::class);
